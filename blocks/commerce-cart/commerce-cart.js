@@ -27,6 +27,7 @@ import { publishShoppingCartViewEvent } from '@dropins/storefront-cart/api.js';
 // Modal and Mini PDP
 import createMiniPDP from '../../scripts/components/commerce-mini-pdp/commerce-mini-pdp.js';
 import createModal from '../modal/modal.js';
+import createFreeShippingMessage from './free-shipping.js';
 
 // Initializers
 import '../../scripts/initializers/cart.js';
@@ -172,6 +173,8 @@ export default async function decorate(block) {
     }
   }
 
+  const freeShippingMessage = createFreeShippingMessage();
+
   // Render Containers
   const createProductLink = (product) => getProductLink(product.url.urlKey, product.topLevelSku);
   await Promise.all([
@@ -188,6 +191,10 @@ export default async function decorate(block) {
       enableRemoveItem: enableRemoveItem === 'true',
       undo: undo === 'true',
       slots: {
+        Heading: (ctx) => {
+          ctx.appendChild(freeShippingMessage);
+        },
+
         Thumbnail: (ctx) => {
           const { item, defaultImageProps } = ctx;
           const anchorWrapper = document.createElement('a');

@@ -647,3 +647,78 @@ body.columns main > .section:empty {
 main[hidden] {
   display: none !important;
 }
+
+/* Light/dark theme: dark mode re-maps the design tokens */
+html[data-theme="dark"],
+html[data-theme="dark"] .dropin-design {
+  color-scheme: dark;
+
+  --color-brand-300: #b8b8b8;
+  --color-brand-500: #d6d6d6;
+  --color-brand-600: #e8e8e8;
+  --color-brand-700: #f5f5f5;
+  --color-neutral-50: #121212;
+  --color-neutral-100: #1a1a1a;
+  --color-neutral-200: #222;
+  --color-neutral-300: #2e2e2e;
+  --color-neutral-400: #404040;
+  --color-neutral-500: #5c5c5c;
+  --color-neutral-600: #8a8a8a;
+  --color-neutral-700: #b0b0b0;
+  --color-neutral-800: #d6d6d6;
+  --color-neutral-900: #f0f0f0;
+  --color-positive-200: #1c2b1b;
+  --color-positive-500: #5f9558;
+  --color-positive-800: #9fd197;
+  --color-informational-200: #1d2033;
+  --color-informational-800: #9aa6f0;
+  --color-warning-200: #33261a;
+  --color-warning-800: #f0b27a;
+  --color-alert-200: #351c1c;
+  --color-alert-800: #f09a9a;
+  --color-button-active: var(--color-brand-700);
+  --color-button-focus: var(--color-neutral-500);
+  --color-button-hover: var(--color-brand-600);
+  --color-action-button-active: var(--color-neutral-100);
+  --color-action-button-hover: var(--color-neutral-400);
+  --shape-shadow-1: 0 0 16px 0 rgb(0 0 0 / 60%);
+  --shape-shadow-2: 0 2px 16px 0 rgb(0 0 0 / 60%);
+  --shape-shadow-3: 0 2px 3px 0 rgb(0 0 0 / 60%);
+}
+
+html[data-theme="dark"] body,
+html[data-theme="dark"] header,
+html[data-theme="dark"] footer {
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.theme-toggle {
+  position: fixed;
+  right: var(--spacing-small);
+  bottom: var(--spacing-small);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: var(--shape-border-width-2) solid var(--color-neutral-400);
+  border-radius: 50%;
+  background-color: var(--color-neutral-100);
+  box-shadow: var(--shape-shadow-2);
+  font-size: 2rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: transform 0.15s, background-color 0.2s;
+}
+
+.theme-toggle:hover {
+  transform: scale(1.08);
+  background-color: var(--color-neutral-300);
+}
+
+.theme-toggle:focus-visible {
+  outline: var(--shape-border-width-3) solid var(--color-informational-500);
+  outline-offset: 2px;
+}

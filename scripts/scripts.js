@@ -22,6 +22,7 @@ import {
   decorateSections,
   IS_DA,
 } from './commerce.js';
+import { initTheme, addThemeToggle } from './theme.js';
 
 /*
  * Trusted Types default policy.
@@ -206,6 +207,7 @@ export function decorateMain(main) {
  */
 async function loadEager(doc) {
   document.documentElement.lang = 'en';
+  initTheme();
   decorateTemplateAndTheme();
 
   const main = doc.querySelector('main');
@@ -248,6 +250,7 @@ async function loadLazy(doc) {
   if (hash && element) element.scrollIntoView();
 
   loadFooter(doc.querySelector('body > footer'));
+  addThemeToggle();
 
   await loadCommerceLazy();
 

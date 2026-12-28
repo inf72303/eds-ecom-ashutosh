@@ -520,7 +520,7 @@ header .nav-search-input .search_autocomplete .popover-container {
 }
 
 #auth-combine-wrapper {
-  background-color: white;
+  background-color: var(--color-neutral-50);
   border-radius: var(--shape-border-radius-2);
   width: 100%;
   max-width: 800px;
@@ -902,4 +902,19 @@ body:has(.seller-assisted-buying-banner) {
     line-height: 1.1;
     display: inline-block;
   }
+}
+
+/* Dark theme: header icons are black SVGs, so lighten them */
+html[data-theme='dark'] header nav .nav-tools button.nav-cart-button,
+html[data-theme='dark'] header nav .nav-tools button.nav-wishlist-button,
+html[data-theme='dark'] header nav .nav-tools button.nav-search-button {
+  filter: invert(1);
+}
+
+html[data-theme='dark'] header nav .nav-tools button.nav-cart-button[data-count]::after {
+  filter: invert(1);
+}
+
+html[data-theme='dark'] header nav svg[aria-label='My Account'] g {
+  stroke: var(--color-neutral-900);
 }

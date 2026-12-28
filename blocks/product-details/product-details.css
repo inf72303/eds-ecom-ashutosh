@@ -46,6 +46,24 @@
 }
 
 
+.product-details__magnifier {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 100;
+  border-radius: 50%;
+  border: 2px solid var(--color-neutral-50);
+  box-shadow: 0 0 0 1px var(--color-neutral-400), 0 4px 16px rgb(0 0 0 / 25%);
+  background-color: var(--color-neutral-50);
+  background-repeat: no-repeat;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.product-details__magnifier[hidden] {
+  display: none;
+}
+
 .product-details__configuration {
   grid-column: 1 / span 4;
   display: grid;

@@ -33,6 +33,7 @@ import { rootLink, fetchPlaceholders } from '../../scripts/commerce.js';
 import { IMAGES_SIZES } from '../../scripts/initializers/pdp.js';
 import '../../scripts/initializers/cart.js';
 import '../../scripts/initializers/wishlist.js';
+import initMagnifier from './magnifier.js';
 
 // Function to update the Add to Cart button text and its accessible name
 function updateAddToCartButtonText(addToCartInstance, inCart, labels, productName) {
@@ -124,6 +125,8 @@ export default async function decorate(block) {
   const $attributes = fragment.querySelector('.product-details__attributes');
 
   block.replaceChildren(fragment);
+
+  initMagnifier($gallery);
 
   const gallerySlots = {
     CarouselThumbnail: (ctx) => {
